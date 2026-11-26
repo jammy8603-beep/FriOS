@@ -1,0 +1,16 @@
+android_app {
+    name: "FriBrowser",
+    srcs: ["src/main/java/**/*.kt"],
+    resource_dirs: ["src/main/res"],
+    platform_apis: true,
+    certificate: "platform",
+    static_libs: [
+        "androidx.compose.material3_material3",
+        "androidx.compose.ui_ui",
+        "androidx.activity_activity-compose",
+        "kotlinx_coroutines",
+    ],
+    optimize: {
+        enabled: true,
+    },
+}
