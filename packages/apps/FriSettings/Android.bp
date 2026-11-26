@@ -1,0 +1,29 @@
+android_app {
+    name: "FriSettings",
+    srcs: ["src/main/java/**/*.kt"],
+    resource_dirs: ["src/main/res"],
+    platform_apis: true,
+    certificate: "platform",
+    privileged: true,
+    jni_libs: ["libfrios_hw_bridge"],
+    static_libs: [
+        "androidx.compose.material3_material3",
+        "androidx.compose.ui_ui",
+        "androidx.compose.animation_animation",
+        "androidx.activity_activity-compose",
+        "kotlinx_coroutines",
+    ],
+    optimize: {
+        enabled: true,
+    },
+}
+
+cc_library_shared {
+    name: "libfrios_hw_bridge",
+    srcs: ["src/main/cpp/frios_hw_bridge.cpp"],
+    shared_libs: [
+        "liblog",
+        "libcutils",
+    ],
+    cflags: ["-Wall", "-Werror"],
+}
